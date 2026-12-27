@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELITE MOTORS — Luxury Auto Showroom & Configurator</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div>✔ <strong>150-Point Inspection</strong> • ✔ <strong>12-Month Warranty</strong> • ✔ <strong>Fast Leasing</strong></div>
+      <div>📞 <strong>+373 60 000 000</strong> • Mon–Sat: 09:00–19:00</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="logo" onclick="showPage('home')"><span class="logo-badge">EM</span> ELITE MOTORS</a>
+      <nav>
+        <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+        <a id="nav-catalog" onclick="showPage('catalog')">Inventory</a>
+        <a id="nav-detail" onclick="openCarDetail(0)">Configurator</a>
+        <a href="despre.html">About & Blog</a>
+      </nav>
+      <button class="btn-primary" onclick="openBookingModal('Showroom Test Drive Booking')">Book a Visit</button>
+    </div>
+  </header>
+
+  <main id="page-home" class="page active">
+    <section class="container hero-grid">
+      <div>
+        <div class="hero-tag">Certified Auto Showroom</div>
+        <h1 class="hero-title">BMW X3 M50 xDrive<br>M Sport Package 2025</h1>
+        <p style="color:var(--muted); margin-bottom:24px;">Configure your dream car online: choose the body color, performance tuning package, and inspect all verified specs before your visit.</p>
+        <button class="btn-primary" onclick="openCarDetail(2)">Configure Vehicle</button>
+      </div>
+      <div class="hero-img-box"><img src="Car-3.jpeg" alt="BMW X3"></div>
+    </section>
+
+    <section class="split-section">
+      <div class="container split-grid">
+        <img src="Car-4.jpeg" alt="Configurator">
+        <div>
+          <h2 style="font-size:28px; color:#fff; margin-bottom:12px;">Customize Your Dream Car Online</h2>
+          <p style="color:var(--muted); margin-bottom:20px;">Click on any vehicle in our inventory to customize its exterior wrap, performance tuning (Stage 1, sport exhaust), and forged wheels.</p>
+          <button class="btn-primary" onclick="showPage('catalog')">Explore All Vehicles</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:50px 0;">
+      <div class="bento-grid">
+        <div class="bento-card" onclick="filterAndGo('All')">
+          <img src="Car-1.jpeg" alt="Inventory">
+          <div class="bento-overlay"><h3>Certified Full Stock</h3><span class="btn-primary" style="width:fit-content;">Explore</span></div>
+        </div>
+        <div class="bento-right">
+          <div class="bento-card" onclick="filterAndGo('SUV')">
+            <img src="Car-3.jpeg" alt="SUV">
+            <div class="bento-overlay"><h3>SUV & Hypercars</h3><span class="btn-primary" style="width:fit-content;">View Stock</span></div>
+          </div>
+          <div class="bento-bottom">
+            <div class="bento-card" onclick="filterAndGo('Sedan')">
+              <img src="Car-2.jpeg" alt="Sedan">
+              <div class="bento-overlay"><h3>Sedans & Sports</h3><span class="btn-primary" style="width:fit-content;">View Stock</span></div>
+            </div>
+            <div class="bento-card" onclick="openCarDetail(3)">
+              <img src="Car-5.jpeg" alt="Tuning">
+              <div class="bento-overlay"><h3>Tuning & Collector</h3><span class="btn-primary" style="width:fit-content;">Configure</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:24px; color:#fff; margin-bottom:24px;">Featured Inventory (Tap to Configure)</h2>
+      <div id="home-cars-grid" class="cars-grid"></div>
+    </section>
+  </main>
+
+  <main id="page-catalog" class="page">
+    <div class="container">
+      <div class="catalog-layout">
+        <aside class="sidebar">
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label class="filter-option"><input type="radio" name="cat" checked onchange="renderCatalog('All')"> All Vehicles (6)</label>
+            <label class="filter-option"><input type="radio" name="cat" onchange="renderCatalog('Sedan')"> Sedan & Coupe</label>
+            <label class="filter-option"><input type="radio" name="cat" onchange="renderCatalog('SUV')"> SUV & Hypercar</label>
+          </div>
+          <div class="filter-group">
+            <h4>Budget</h4>
+            <label class="filter-option"><input type="radio" name="price" checked onchange="renderCatalog('All')"> Any Price</label>
+            <label class="filter-option"><input type="radio" name="price" onchange="renderCatalog('Under30')"> Under $30,000</label>
+          </div>
+        </aside>
+        <div>
+          <h2 style="margin-bottom:20px; color:#fff;">Vehicle Catalog (<span id="catalog-count">6</span>)</h2>
+          <div id="catalog-cars-grid" class="cars-grid" style="grid-template-columns: repeat(2, 1fr);"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="page-detail" class="page">
+    <div class="container">
+      <div class="product-top">
+        <div class="gallery-wrap">
+          <div id="detail-thumbs" class="thumbs"></div>
+          <div class="main-photo">
+            <img id="detail-main-img" src="" alt="Vehicle">
+            <div id="selected-color-label" class="color-tint-badge">Color: Factory Original</div>
+          </div>
+        </div>
+
+        <div>
+          <h1 id="detail-title" style="font-size:28px; color:#fff;">Vehicle</h1>
+          <div id="detail-price" class="config-price">$24,900</div>
+          <p id="detail-short-desc" style="font-size:14px; color:var(--muted);"></p>
+
+          <span class="config-label">1. Select Exterior Color / Wrap:</span>
+          <div id="config-colors" class="color-dots"></div>
+
+          <span class="config-label">2. Select Tuning Package:</span>
+          <div id="config-tuning" class="option-pills"></div>
+
+          <span class="config-label">3. Additional Options:</span>
+          <div id="config-extras" class="option-pills"></div>
+
+          <div style="margin-top:24px; display:flex; gap:12px;">
+            <button class="btn-primary" onclick="bookConfiguredCar()">Reserve This Build</button>
+            <button class="btn-outline" onclick="showPage('catalog')">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-bottom">
+        <div>
+          <h3 style="margin-bottom:14px; color:#fff;">Technical Specifications</h3>
+          <table class="spec-table" id="detail-specs-table"></table>
+        </div>
+        <div class="guarantees-card">
+          <h4>Included in Price:</h4>
+          <ul>
+            <li>✔ 150-point mechanical inspection</li>
+            <li>✔ 12-month engine & gearbox warranty</li>
+            <li>✔ Verified CarVertical history report</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong>ELITE MOTORS</strong><p style="color:var(--muted); margin-top:8px;">Certified auto showroom & online configurator.</p></div>
+      <div><h4>Navigation</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('catalog')">Inventory</a></li><li><a href="despre.html">About & Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li>12-Month Warranty</li><li>Fast Bank Leasing</li><li>Instant Trade-In</li></ul></div>
+      <div><h4>Contact</h4><ul><li>📍 45 Boulevard Avenue</li><li>📞 +373 60 000 000</li></ul></div>
+    </div>
+  </footer>
+
+  <div id="booking-modal" class="modal-bg">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">Complete Your Reservation</h3>
+      <p id="modal-summary" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
+      <input id="client-name" type="text" placeholder="Your Full Name">
+      <input id="client-phone" type="tel" placeholder="Phone / WhatsApp Number">
+      <div style="display:flex; gap:10px;">
+        <button class="btn-primary" style="flex:1;" onclick="sendToWhatsApp()">Send via WhatsApp</button>
+        <button class="btn-outline" onclick="closeBookingModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
